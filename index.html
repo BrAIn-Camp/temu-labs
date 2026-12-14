@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flower Dome</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #e9e2f2; font: 15px/1.45 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+  #panel { position: fixed; left: 16px; top: 16px; width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto;
+    box-sizing: border-box; padding: 18px; border-radius: 14px; background: rgba(14, 8, 22, .82); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, .12); }
+  #panel h1 { margin: 0 0 4px; font-size: 19px; font-weight: 600; }
+  #panel p { margin: 0 0 12px; color: #b9aecb; font-size: 13px; }
+  label { display: block; margin: 12px 0 2px; font-size: 13px; }
+  label span { float: right; color: #b9aecb; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: #e86bb6; }
+  select { width: 100%; padding: 6px; background: #1c1228; color: inherit; border: 1px solid #40305a; border-radius: 6px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 13px; }
+  button { font: inherit; cursor: pointer; border-radius: 9px; border: 0; padding: 11px 14px; }
+  #enter { width: 100%; margin: 4px 0 6px; background: #e86bb6; color: #1a0714; font-weight: 600; font-size: 16px; }
+  #enter[disabled] { background: #4a3a55; color: #9a8dab; cursor: default; }
+  #hide, #reset { width: 100%; margin-top: 14px; background: #2a1c3a; color: inherit; }
+  #reset { margin-top: 8px; }
+  #show { position: fixed; left: 16px; top: 16px; background: rgba(14, 8, 22, .7); color: #b9aecb; border: 1px solid rgba(255, 255, 255, .12); padding: 8px 12px; font-size: 13px; opacity: .55; }
+  #show:hover { opacity: 1; }
+  #status { font-size: 12px; color: #9a8dab; margin-top: 10px; white-space: pre-line; }
+  ul { margin: 6px 0 0; padding-left: 18px; color: #b9aecb; font-size: 13px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+  <h1>Flower Dome</h1>
+  <p>Lie back, then enter VR. Play your music from the Spotify app in the background.</p>
+  <button id="enter" disabled>Checking for VR…</button>
+
+  <label>Brightness <span id="v-bright"></span></label>
+  <input type="range" id="s-bright" min="0.3" max="1.6" step="0.01">
+  <label>Drift intensity <span id="v-drift"></span></label>
+  <input type="range" id="s-drift" min="0" max="2.5" step="0.01">
+  <label>Season pace (minutes per year) <span id="v-year"></span></label>
+  <input type="range" id="s-year" min="2" max="60" step="1">
+  <label>Glow <span id="v-glow"></span></label>
+  <input type="range" id="s-glow" min="0" max="2" step="0.01">
+  <label>Closeness <span id="v-close"></span></label>
+  <input type="range" id="s-close" min="0.6" max="1.6" step="0.01">
+  <label>Bloom takes <span id="v-bloom"></span></label>
+  <input type="range" id="s-bloom" min="0.3" max="2.5" step="0.05">
+  <label>Death takes <span id="v-death"></span></label>
+  <input type="range" id="s-death" min="0.3" max="2" step="0.05">
+  <label>Flowers <span id="v-flowers"></span></label>
+  <input type="range" id="s-flowers" min="300" max="5000" step="100">
+  <label>Loose petals <span id="v-petals"></span></label>
+  <input type="range" id="s-petals" min="500" max="12000" step="500">
+  <label>Specks <span id="v-specks"></span></label>
+  <input type="range" id="s-specks" min="500" max="40000" step="500">
+  <p style="margin:6px 0 0">The three counts reload the page. Higher counts can make a headset stutter.</p>
+  <label>Detail</label>
+  <select id="s-quality">
+    <option value="auto">Auto</option>
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+  </select>
+  <div class="check"><input type="checkbox" id="s-gaze"><label for="s-gaze" style="margin:0">Centre the dome on where I'm looking (recliner). Off keeps it straight overhead (flat in bed).</label></div>
+
+  <ul>
+    <li>Hold trigger or pinch for 1 second: re-centre</li>
+    <li>Thumbstick left / right: drift intensity</li>
+    <li>Thumbstick up / down: brightness</li>
+    <li>On a PC: drag to look, H hides this panel</li>
+  </ul>
+  <button id="hide">Hide panel</button>
+  <button id="reset">Reset to defaults</button>
+  <div id="status"></div>
+</div>
+<button id="show" style="display:none" aria-label="Settings">Settings</button>
+<script type="module" src="main.js"></script>
+</body>
+</html>
