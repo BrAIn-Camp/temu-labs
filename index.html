@@ -19,6 +19,7 @@
   .check { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 13px; }
   button { font: inherit; cursor: pointer; border-radius: 9px; border: 0; padding: 11px 14px; }
   #enter { width: 100%; margin: 4px 0 6px; background: #e86bb6; color: #1a0714; font-weight: 600; font-size: 16px; }
+  #music { display: block; box-sizing: border-box; width: 100%; margin: 0 0 6px; padding: 10px 14px; border-radius: 9px; background: #1f3b2a; color: #9be8b4; text-align: center; text-decoration: none; font-weight: 600; }
   #enter[disabled] { background: #4a3a55; color: #9a8dab; cursor: default; }
   #hide, #reset { width: 100%; margin-top: 14px; background: #2a1c3a; color: inherit; }
   #reset { margin-top: 8px; }
@@ -32,8 +33,10 @@
 <canvas id="c"></canvas>
 <div id="panel">
   <h1>Flower Dome</h1>
-  <p>Lie back, then enter VR. Play your music from the Spotify app in the background.</p>
+  <p>Lie back, start the music, then enter VR.</p>
   <button id="enter" disabled>Checking for VR…</button>
+  <a id="music" href="https://open.spotify.com/track/5iqHv1FBItdTEgMlWTciKl" target="_blank" rel="noopener">Open the music in Spotify</a>
+  <p style="margin:0">Opens in a new tab. Press play there, turn on Repeat, then come back to this tab.</p>
 
   <label>Brightness <span id="v-bright"></span></label>
   <input type="range" id="s-bright" min="0.3" max="1.6" step="0.01">
